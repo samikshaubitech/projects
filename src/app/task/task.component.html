@@ -1,0 +1,73 @@
+<div class="container mt-3">
+  <h2 class="mb-3">Task Manager</h2>
+
+  <div class="mb-3 d-flex">
+    <input
+      type="text"
+      class="form-control me-2"
+      [(ngModel)]="taskName"
+      placeholder="Enter new task"
+    />
+    <button class="btn btn-primary" (click)="addTask()">Add Task</button>
+  </div>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Designation</th>
+        <th>Assigned Person</th>
+        <th>Status</th>
+        <th>Assigned Date</th>
+        <th>Completed Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tasks">
+        <td>{{ t.task }}</td>
+
+     
+        <td>
+          <select
+            class="form-select"
+            [(ngModel)]="t.designation"
+            (change)="ondesignationchange(t)"
+          >
+            <option value="">-- Select --</option>
+            <option *ngFor="let d of designation" [value]="d">
+              {{ d }}
+            </option>
+          </select>
+        </td>
+
+       
+        <td>
+          <select
+            class="form-select"
+            [(ngModel)]="t.assigned_person"
+            (change)="updateTask(t)"
+          >
+            <option [ngValue]="null">-- Select --</option>
+            <option *ngFor="let p of t.filteredPersons" [ngValue]="p.id">
+              {{ p.assigned_person }}
+            </option>
+          </select>
+        </td>
+
+       
+        <td>
+          <select
+            class="form-select"
+            [(ngModel)]="t.status"
+            (change)="updateTask(t)"
+          >
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </td>
+
+        <td>{{ t.assigned_date || '-' }}</td>
+        <td>{{ t.complete_date || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
